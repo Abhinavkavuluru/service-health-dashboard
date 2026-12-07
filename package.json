@@ -1,0 +1,16 @@
+{
+  "name": "service-health-dashboard",
+  "version": "1.0.0",
+  "description": "Morning dashboard for an operations lead: 30 days of usage for eight services, with data cleaning and automatic alerts.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

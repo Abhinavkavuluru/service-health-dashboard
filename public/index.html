@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service health · morning view</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="title">
+      <h1>Service health</h1>
+      <p id="span" class="muted">Loading…</p>
+    </div>
+    <form id="filters" class="filters" autocomplete="off">
+      <label>
+        <span>Service</span>
+        <select id="service" name="service">
+          <option value="">All services</option>
+        </select>
+      </label>
+      <label>
+        <span>From</span>
+        <input type="date" id="from" name="from">
+      </label>
+      <label>
+        <span>To</span>
+        <input type="date" id="to" name="to">
+      </label>
+      <div class="presets" role="group" aria-label="Quick ranges">
+        <button type="button" data-days="7">7d</button>
+        <button type="button" data-days="14">14d</button>
+        <button type="button" data-days="30">30d</button>
+      </div>
+      <button type="reset" class="link">Reset</button>
+    </form>
+  </header>
+
+  <main>
+    <p id="error" class="error" hidden></p>
+
+    <section aria-labelledby="attention-h">
+      <h2 id="attention-h">Needs attention</h2>
+      <ul id="alerts" class="alerts"></ul>
+    </section>
+
+    <section class="kpis" aria-label="Key figures" id="kpis"></section>
+
+    <section class="charts">
+      <figure class="chart">
+        <figcaption>Error rate per day</figcaption>
+        <div id="chart-errors"></div>
+      </figure>
+      <figure class="chart">
+        <figcaption>p95 latency per day <span class="muted">(traffic-weighted)</span></figcaption>
+        <div id="chart-latency"></div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="services-h">
+      <div class="section-head">
+        <h2 id="services-h">Services</h2>
+        <input type="search" id="search" placeholder="Search service or region" aria-label="Search services">
+      </div>
+      <div class="table-wrap">
+        <table id="services">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Region</th>
+              <th class="num">Requests</th>
+              <th class="num">Error rate</th>
+              <th class="num">p95</th>
+              <th class="num">Spend</th>
+              <th class="num">$ / 1M req</th>
+              <th>p95 trend</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="muted small">Trends compare the last 7 days of the selected range with the 7 days before it (shorter windows for short ranges), so weekday and weekend traffic stay comparable. Click a row to focus on that service.</p>
+    </section>
+
+    <section>
+      <details id="quality" class="quality">
+        <summary>Data quality</summary>
+        <p id="quality-summary" class="muted"></p>
+        <ul id="quality-list"></ul>
+      </details>
+    </section>
+  </main>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
